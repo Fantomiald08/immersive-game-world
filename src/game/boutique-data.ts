@@ -39,7 +39,9 @@ export async function acheterArticle(id: string): Promise<number> {
 
 /** Équipe un article possédé, ou retire l'équipement de la catégorie si id est null. */
 export async function equiperArticle(categorie: string, id: string | null): Promise<void> {
-  const { error } = await supabase.rpc("equiper_article", { categorie_choisie: categorie, article_id: id });
+  const { error } = id === null
+    ? await supabase.rpc("retirer_equipement", { categorie_choisie: categorie })
+    : await supabase.rpc("equiper_article", { categorie_choisie: categorie, article_id: id });
   if (error) throw error;
 }
 

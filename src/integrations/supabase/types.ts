@@ -14,6 +14,79 @@ export type Database = {
   }
   public: {
     Tables: {
+      boutique_achats: {
+        Row: {
+          acquis_le: string
+          article: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          acquis_le?: string
+          article: string
+          user_id: string
+        }
+        Update: {
+          acquis_le?: string
+          article?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "boutique_achats_article_fkey"
+            columns: ["article"]
+            isOneToOne: false
+            referencedRelation: "boutique_catalogue"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      boutique_catalogue: {
+        Row: {
+          categorie: string
+          id: string
+          prix: number
+        }
+        ComputedFields: never
+        Insert: {
+          categorie: string
+          id: string
+          prix: number
+        }
+        Update: {
+          categorie?: string
+          id?: string
+          prix?: number
+        }
+        Relationships: []
+      }
+      boutique_equipements: {
+        Row: {
+          article: string
+          categorie: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          article: string
+          categorie: string
+          user_id: string
+        }
+        Update: {
+          article?: string
+          categorie?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "boutique_equipements_article_fkey"
+            columns: ["article"]
+            isOneToOne: false
+            referencedRelation: "boutique_catalogue"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       courses: {
         Row: {
           author_id: string
@@ -56,6 +129,7 @@ export type Database = {
           bio: string
           classe: string
           id: string
+          isicoins: number
           last: string
           niveau: number
           personnage_cree: boolean
@@ -74,6 +148,7 @@ export type Database = {
           bio?: string
           classe?: string
           id: string
+          isicoins?: number
           last?: string
           niveau?: number
           personnage_cree?: boolean
@@ -91,6 +166,7 @@ export type Database = {
           bio?: string
           classe?: string
           id?: string
+          isicoins?: number
           last?: string
           niveau?: number
           personnage_cree?: boolean
@@ -108,6 +184,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      acheter_article: { Args: { article_id: string }; Returns: number }
       ajouter_xp: {
         Args: { montant: number }
         Returns: {
@@ -115,7 +192,24 @@ export type Database = {
           xp: number
         }[]
       }
+      attribuer_recompense: {
+        Args: { monnaie: number; montant: number }
+        Returns: {
+          isicoins: number
+          niveau: number
+          niveau_avant: number
+          xp: number
+        }[]
+      }
+      equiper_article: {
+        Args: { article_id: string; categorie_choisie: string }
+        Returns: undefined
+      }
       est_joueur: { Args: { _uid: string }; Returns: boolean }
+      retirer_equipement: {
+        Args: { categorie_choisie: string }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never

@@ -50,6 +50,27 @@
       "when": 1798477175072,
       "tag": "0006_secure_course_pdf_shared_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798477234109,
+      "tag": "0007_apply_existing_boutique_monnaie",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798477251483,
+      "tag": "0008_boutique_read_permissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798477265740,
+      "tag": "0009_boutique_remove_equipment",
+      "breakpoints": true
     }
   ]
 }
