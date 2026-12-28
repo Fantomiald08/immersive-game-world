@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -25,6 +25,7 @@ export type Database = {
           title: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           created_at?: string
@@ -49,77 +50,57 @@ export type Database = {
       }
       profiles: {
         Row: {
-          apparence: Json
+          apparence: NonNullable<Json>
           avatar: string
           badges: string[]
           bio: string
           classe: string
           id: string
-          isicoins: number
           last: string
           niveau: number
           personnage_cree: boolean
           pseudo: string
-          stats: Json
+          stats: NonNullable<Json>
           streak: number
           titre: string
           updated_at: string
           xp: number
         }
+        ComputedFields: never
         Insert: {
-          apparence?: Json
+          apparence?: NonNullable<Json>
           avatar?: string
           badges?: string[]
           bio?: string
           classe?: string
           id: string
-          isicoins?: number
           last?: string
           niveau?: number
           personnage_cree?: boolean
           pseudo?: string
-          stats?: Json
+          stats?: NonNullable<Json>
           streak?: number
           titre?: string
           updated_at?: string
           xp?: number
         }
         Update: {
-          apparence?: Json
+          apparence?: NonNullable<Json>
           avatar?: string
           badges?: string[]
           bio?: string
           classe?: string
           id?: string
-          isicoins?: number
           last?: string
           niveau?: number
           personnage_cree?: boolean
           pseudo?: string
-          stats?: Json
+          stats?: NonNullable<Json>
           streak?: number
           titre?: string
           updated_at?: string
           xp?: number
         }
-        Relationships: []
-      }
-      boutique_catalogue: {
-        Row: { categorie: string; id: string; prix: number }
-        Insert: { categorie: string; id: string; prix: number }
-        Update: { categorie?: string; id?: string; prix?: number }
-        Relationships: []
-      }
-      boutique_achats: {
-        Row: { acquis_le: string; article: string; user_id: string }
-        Insert: { acquis_le?: string; article: string; user_id: string }
-        Update: { acquis_le?: string; article?: string; user_id?: string }
-        Relationships: []
-      }
-      boutique_equipements: {
-        Row: { article: string; categorie: string; user_id: string }
-        Insert: { article: string; categorie: string; user_id: string }
-        Update: { article?: string; categorie?: string; user_id?: string }
         Relationships: []
       }
     }
@@ -133,23 +114,6 @@ export type Database = {
           niveau: number
           xp: number
         }[]
-      }
-      attribuer_recompense: {
-        Args: { montant: number; monnaie: number }
-        Returns: {
-          isicoins: number
-          niveau: number
-          niveau_avant: number
-          xp: number
-        }[]
-      }
-      acheter_article: {
-        Args: { article_id: string }
-        Returns: number
-      }
-      equiper_article: {
-        Args: { categorie_choisie: string; article_id: string | null }
-        Returns: undefined
       }
       est_joueur: { Args: { _uid: string }; Returns: boolean }
     }
