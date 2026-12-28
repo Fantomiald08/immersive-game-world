@@ -43,6 +43,13 @@
       "when": 1794769277619,
       "tag": "0005_lecture_reservee_joueurs",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798477175072,
+      "tag": "0006_secure_course_pdf_shared_reads",
+      "breakpoints": true
     }
   ]
 }
